@@ -9,7 +9,7 @@ spec:
   source:
     repoURL: 'https://github.com/tdank-ws/server.git'
     targetRevision: HEAD
-    path: .
+    path: deployment
 
   destination:
     server: 'https://kubernetes.default.svc'
