@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: server
+  namespace: argocd
+spec:
+  project: default
+
+  source:
+    repoURL: 'https://github.com/tdank-ws/server.git'
+    targetRevision: HEAD
+    path: deployment
+
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: server
+  
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+
+    automated:
+      prune: true
+      selfHeal: true
