@@ -24,4 +24,4 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: timdank/server:v1.0.0
+          tags: timdank/server:${{ github.sha }}
